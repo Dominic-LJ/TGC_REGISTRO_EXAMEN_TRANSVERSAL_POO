@@ -1,4 +1,4 @@
 package dev.tcg.poo_examen.model;
 
-public class OtraClase {
+public class CartaSuelta {
 }
