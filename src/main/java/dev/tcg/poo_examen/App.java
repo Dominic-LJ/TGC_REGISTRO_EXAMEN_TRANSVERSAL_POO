@@ -1,4 +1,4 @@
-package dev.rampmaster.poo_examen;
+package dev.tcg.poo_examen;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

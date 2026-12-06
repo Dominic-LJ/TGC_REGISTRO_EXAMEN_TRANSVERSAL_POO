@@ -1,4 +1,4 @@
-package dev.rampmaster.poo_examen.controller;
+package dev.tcg.poo_examen.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
