@@ -3,7 +3,8 @@ package dev.tcg.poo_examen.controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
-public class MainController {
+public class
+MainController {
     @FXML
     private Label welcomeText;
 
