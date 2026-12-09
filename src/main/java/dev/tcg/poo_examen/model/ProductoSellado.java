@@ -1,5 +1,7 @@
 package dev.tcg.poo_examen.model;
+
 import dev.tcg.poo_examen.exception.DatoInvalidoException;
+
 public class ProductoSellado extends Coleccionable {
     private String conservacionProd;
     private int cantSobres;
