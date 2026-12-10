@@ -2,11 +2,18 @@ package dev.tcg.poo_examen.controller;
 
 import dev.tcg.poo_examen.model.Coleccionable;
 import dev.tcg.poo_examen.model.Comprador;
+import java.io.IOException;
+import javafx.beans.property.SimpleDoubleProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -14,6 +21,8 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 public class
 MainController {
@@ -51,10 +60,10 @@ MainController {
     private TableColumn<Coleccionable, String> colEstado;
 
     @FXML
-    private TableColumn<Coleccionable, Integer> colPrecio;
+    private TableColumn<Coleccionable, Double> colPrecio;
 
     @FXML
-    private TableColumn<Coleccionable, Integer> colPrecioFinal;
+    private TableColumn<Coleccionable, Double> colPrecioFinal;
 
     @FXML
     private VBox boxCliente;
@@ -115,28 +124,69 @@ MainController {
     }
 
     private void configurarColumnas() {
-        //enlazar cada columna con los getters de Coleccionable
+        Id.setCellValueFactory(cell ->
+                new SimpleIntegerProperty(cell.getValue().getId()).asObject());
+
+        colTipo.setCellValueFactory(cell ->
+                new SimpleStringProperty(nullSeguro(cell.getValue().getTipo())));
+
+        colNombre.setCellValueFactory(cell ->
+                new SimpleStringProperty(nullSeguro(cell.getValue().getNombre())));
+
+        colDetalle.setCellValueFactory(cell ->
+                new SimpleStringProperty(nullSeguro(cell.getValue().getDetalle())));
+
+        colCliente.setCellValueFactory(cell ->
+                new SimpleStringProperty(nullSeguro(cell.getValue().getNombreCliente())));
+
+        colEstado.setCellValueFactory(cell ->
+                new SimpleStringProperty(nullSeguro(cell.getValue().getEstado())));
+
+        colPrecio.setCellValueFactory(cell ->
+                new SimpleDoubleProperty(cell.getValue().getPrecio()).asObject());
+
+        colPrecioFinal.setCellValueFactory(cell ->
+                new SimpleDoubleProperty(cell.getValue().calcularPrecioFinal()).asObject());
     }
+
 
     private void configurarFiltro() {
         txtBusqueda.textProperty().addListener((obs, oldVal, newVal) -> {
-            String texto = (newVal == null) ? "" : newVal.trim().toLowerCase();
+            String filtro = (newVal == null) ? "" : newVal.trim().toLowerCase();
             productosFiltrados.setPredicate(item -> {
-                if (texto.isEmpty()) {
+                if (filtro.isEmpty()) {
                     return true;
                 }
-                return String.valueOf(item).toLowerCase().contains(texto);
+                return nullSeguro(item.getNombre()).toLowerCase().contains(filtro)
+                        || nullSeguro(item.getTipo()).toLowerCase().contains(filtro)
+                        || nullSeguro(item.getDetalle()).toLowerCase().contains(filtro)
+                        || nullSeguro(item.getNombreCliente()).toLowerCase().contains(filtro)
+                        || nullSeguro(item.getEstado()).toLowerCase().contains(filtro)
+                        || String.valueOf(item.getId()).contains(filtro);
             });
         });
     }
 
-
-
-
-
     @FXML
     private void onRegistrar(ActionEvent actionEvent) {
-        lblAlertas.setText("ALERTAS: Registrar coleccionable");
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/dev/tcg/poo_examen/view/form-view.fxml")
+            );
+            Parent root = loader.load();
+
+            Stage modalStage = new Stage();
+            modalStage.setTitle("Registrar coleccionable");
+            modalStage.initModality(Modality.APPLICATION_MODAL);
+            modalStage.initOwner(btnRegistrar.getScene().getWindow());
+            modalStage.setScene(new Scene(root));
+            modalStage.showAndWait();
+
+            tablaProductos.refresh();
+            lblAlertas.setText("ALERTAS: Ventana de registro cerrada.");
+        } catch (IOException e) {
+            lblAlertas.setText("ALERTAS: No se pudo abrir el formulario de registro.");
+        }
     }
 
     @FXML
@@ -146,7 +196,7 @@ MainController {
             lblAlertas.setText("ALERTAS: Selecciona un elemento en la tabla para editar.");
             return;
         }
-        lblAlertas.setText("ALERTAS: Editando elemento seleccionado.");
+        lblAlertas.setText("ALERTAS: Editando \"" + nullSeguro(seleccionado.getNombre()) + "\".");
     }
 
     @FXML
@@ -156,7 +206,8 @@ MainController {
             lblAlertas.setText("ALERTAS: Selecciona un elemento en la tabla para eliminar.");
             return;
         }
-        lblAlertas.setText("ALERTAS: Eliminando elemento seleccionado.");
+        datosProductos.remove(seleccionado);
+        lblAlertas.setText("ALERTAS: Elemento eliminado de la tabla.");
     }
 
     @FXML
@@ -166,7 +217,8 @@ MainController {
             lblAlertas.setText("ALERTAS: Selecciona un elemento para vender.");
             return;
         }
-        lblAlertas.setText("ALERTAS: Procesando venta.");
+        lblAlertas.setText("ALERTAS: Vendiendo \"" + nullSeguro(seleccionado.getNombre())
+                + "\" por $" + seleccionado.calcularPrecioFinal());
     }
 
     @FXML
@@ -181,7 +233,7 @@ MainController {
             lblAlertas.setText("ALERTAS: Selecciona un elemento para avanzar su estado.");
             return;
         }
-        lblAlertas.setText("ALERTAS: Avanzando estado del elemento.");
+        lblAlertas.setText("ALERTAS: Avanzando estado de \"" + nullSeguro(seleccionado.getNombre()) + "\".");
     }
 
     protected void mostrarComprador(Comprador comprador) {
@@ -190,7 +242,10 @@ MainController {
             lblClienteTelefono.setText("Tel:");
             return;
         }
-        lblClienteNombre.setText(comprador.toString());
+        lblClienteNombre.setText(nullSeguro(comprador.getNombre()));
     }
 
+    private String nullSeguro(String valor) {
+        return valor == null ? "" : valor;
+    }
 }
