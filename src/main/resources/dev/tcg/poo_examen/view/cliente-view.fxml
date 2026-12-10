@@ -12,7 +12,7 @@
       <children>
       
           <!-- Título superior fuera del cuadro azul -->
-          <Label graphicTextGap="5.0" prefHeight="47.0" prefWidth="167.0" text="Gestionar clientes" textAlignment="CENTER" translateX="110.0" translateY="15.0" AnchorPane.bottomAnchor="443.0">
+          <Label graphicTextGap="5.0" prefHeight="39.0" prefWidth="167.0" text="Gestionar clientes" textAlignment="CENTER" translateX="110.0" translateY="15.0" AnchorPane.bottomAnchor="451.0">
             <font>
                <Font size="18.0" />
             </font>
@@ -22,7 +22,7 @@
             <padding>
                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
             </padding></Label>
-         <VBox layoutX="10.0" layoutY="82.0" prefHeight="243.0" prefWidth="369.0">
+         <VBox layoutX="10.0" layoutY="65.0" prefHeight="145.0" prefWidth="369.0">
             <children>
                <HBox prefHeight="47.0" prefWidth="369.0">
                   <children>
@@ -35,14 +35,38 @@
                </HBox>
                <HBox prefHeight="47.0" prefWidth="369.0">
                   <children>
-                     <Label prefHeight="36.0" prefWidth="76.0" text="RUN" translateX="15.0">
+                     <Label prefHeight="36.0" prefWidth="76.0" text="RUN" translateX="15.0" translateY="1.0">
                         <font>
                            <Font size="14.0" />
                         </font>
                      </Label>
-                     <TextField prefHeight="25.0" prefWidth="268.0" translateX="5.0" />
+                     <TextField prefHeight="25.0" prefWidth="266.0" translateX="6.0" translateY="5.0" />
                   </children></HBox>
+               <HBox prefHeight="45.0" prefWidth="369.0">
+                  <children>
+                     <Label prefHeight="33.0" prefWidth="69.0" text="Telefono" translateX="14.0">
+                        <font>
+                           <Font size="14.0" />
+                        </font>
+                     </Label>
+                     <TextField prefHeight="25.0" prefWidth="266.0" translateX="14.0" />
+                  </children>
+               </HBox>
             </children></VBox>
+         <TableView layoutX="22.0" layoutY="211.0" prefHeight="180.0" prefWidth="350.0">
+           <columns>
+             <TableColumn prefWidth="116.0" text="RUN" />
+             <TableColumn prefWidth="115.0" text="Nombre" />
+               <TableColumn prefWidth="116.0" text="Telefono" />
+           </columns>
+         </TableView>
+         <HBox layoutY="394.0" prefHeight="104.0" prefWidth="390.0">
+            <children>
+               <Button mnemonicParsing="false" text="Button" />
+               <Button mnemonicParsing="false" text="Button" />
+               <Button mnemonicParsing="false" text="Button" />
+            </children>
+         </HBox>
       </children></AnchorPane>
 
 </AnchorPane>
