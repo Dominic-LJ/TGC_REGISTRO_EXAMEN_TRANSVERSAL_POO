@@ -30,7 +30,7 @@
                     </children>
                 </HBox>
 
-                <!-- Tabla principal -->
+
                 <TableView fx:id="tablaProductos" prefHeight="270.0" prefWidth="564.0">
                     <columnResizePolicy>
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -40,14 +40,14 @@
                         <TableColumn fx:id="colTipo" prefWidth="82.0" text="Tipo" />
                         <TableColumn fx:id="colNombre" prefWidth="102.0" text="Nombre" />
                         <TableColumn fx:id="colDetalle" prefWidth="96.0" text="Detalle" />
-                        <TableColumn fx:id="colCliente" prefWidth="42.0" text="Cliente" />
+                        <TableColumn fx:id="colCliente" prefWidth="75.0" text="Cliente" />
                         <TableColumn fx:id="colEstado" prefWidth="82.0" text="Estado" />
                         <TableColumn fx:id="colPrecio" prefWidth="62.0" text="Precio" />
-                        <TableColumn fx:id="colPrecioFinal" prefWidth="76.0" text="Precio de Venta" />
+                        <TableColumn fx:id="colPrecioFinal" prefWidth="100.0" text="Precio de Venta" />
                     </columns>
                 </TableView>
 
-                <!-- Seccion de cliente -->
+
                 <VBox fx:id="boxCliente" spacing="6.0">
                     <children>
                         <HBox fx:id="boxBuscarCliente" alignment="CENTER_LEFT" spacing="14.0">
