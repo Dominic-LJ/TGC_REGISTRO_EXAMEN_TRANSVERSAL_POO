@@ -1,14 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="dev.tcg.poo_examen.controller.FormController"
-            prefHeight="400.0" prefWidth="600.0">
+<AnchorPane prefHeight="680.0" prefWidth="420.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.tcg.poo_examen.controller.FormController">
 
+    <children>
+        <Label fx:id="lblTituloForm" layoutX="24.0" layoutY="14.0" text="Registrar carta" />
+
+        <VBox fx:id="contenedorFormulario" layoutX="20.0" layoutY="42.0" prefHeight="618.0" prefWidth="380.0" spacing="12.0">
+            <padding>
+                <Insets bottom="16.0" left="18.0" right="18.0" top="14.0" />
+            </padding>
+            <children>
+
+                <Label text="Datos del coleccionable" />
+
+                <GridPane fx:id="gridDatosGenerales" hgap="12.0" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="105.0" prefWidth="120.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="170.0" prefWidth="210.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="28.0" prefHeight="30.0" />
+                        <RowConstraints minHeight="28.0" prefHeight="30.0" />
+                        <RowConstraints minHeight="28.0" prefHeight="30.0" />
+                        <RowConstraints minHeight="32.0" prefHeight="34.0" />
+                    </rowConstraints>
+                    <children>
+                        <Label text="Tipo" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="cmbTipo" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Precio" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtPrecio" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label text="Año de lanzamiento" wrapText="true" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <TextField fx:id="txtAnioLanzamiento" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    </children>
+                </GridPane>
+
+                <Separator />
+
+
+                <VBox fx:id="boxCartaSuelta" spacing="10.0">
+                    <children>
+                        <Label fx:id="lblSubtituloTipo" text="Datos de la Carta Suelta" />
+
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <children>
+                                <Label minWidth="95.0" text="Elemento " />
+                                <ComboBox fx:id="cmbElemento" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="14.0">
+                            <children>
+                                <Label minWidth="95.0" text="Es holografica" />
+                                <CheckBox fx:id="checkboxEsHolografica" mnemonicParsing="false" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <Separator />
+
+
+                <VBox fx:id="boxProductoSellado" spacing="10.0">
+                    <children>
+                        <Label text="Datos del Producto Sellado" />
+
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <children>
+                                <Label minWidth="95.0" text="Estado producto" />
+                                <ComboBox fx:id="cmbEstadoProducto" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <Separator />
+
+
+                <VBox fx:id="boxCartaGradeada" spacing="10.0">
+                    <children>
+                        <Label text="Datos de la Carta Gradeada" />
+
+                        <GridPane hgap="12.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="95.0" prefWidth="95.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="170.0" prefWidth="230.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints minHeight="28.0" prefHeight="30.0" />
+                                <RowConstraints minHeight="28.0" prefHeight="30.0" />
+                            </rowConstraints>
+                            <children>
+                                <Label text="Nota" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtNota" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Empresa" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtEmpresa" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </children>
+                        </GridPane>
+                    </children>
+                </VBox>
+
+                <HBox alignment="CENTER" spacing="10.0">
+                    <padding>
+                        <Insets top="6.0" />
+                    </padding>
+                    <children>
+                        <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#onRegistrar" text="REGISTRAR" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
 </AnchorPane>
