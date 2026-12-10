@@ -15,7 +15,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-public class MainController {
+public class
+MainController {
     @FXML
     private Label lblTitulo;
 

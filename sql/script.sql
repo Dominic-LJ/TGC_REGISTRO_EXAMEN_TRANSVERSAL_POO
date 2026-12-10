@@ -2,147 +2,147 @@
 CREATE DATABASE tienda_cartas;
 USE tienda_cartas;
 
-CREATE TABLE CARTA_GRADEADA 
-    ( 
-     id_cart_colec   VARCHAR(9)   NOT NULL , 
-     nota_carta_grad DECIMAL(3,1) NOT NULL , 
-     emp_carta_grad  VARCHAR(15)  NOT NULL 
-    ) 
+CREATE TABLE CARTA_GRADEADA
+(
+    id_cart_colec   VARCHAR(9)   NOT NULL ,
+    nota_carta_grad DECIMAL(3,1) NOT NULL ,
+    emp_carta_grad  VARCHAR(15)  NOT NULL
+)
 ;
 
-ALTER TABLE CARTA_GRADEADA 
+ALTER TABLE CARTA_GRADEADA
     ADD CONSTRAINT CARTA_GRADEADA_PK PRIMARY KEY ( id_cart_colec ) ;
 
-CREATE TABLE CARTA_SUELTA 
-    ( 
-     id_cart_colec     VARCHAR(9)  NOT NULL , 
-     elem_cart_suel    VARCHAR(10) NOT NULL , 
-     es_holo_cart_suel TINYINT(1)  NOT NULL 
-    ) 
+CREATE TABLE CARTA_SUELTA
+(
+    id_cart_colec     VARCHAR(9)  NOT NULL ,
+    elem_cart_suel    VARCHAR(10) NOT NULL ,
+    es_holo_cart_suel TINYINT(1)  NOT NULL
+)
 ;
 
-ALTER TABLE CARTA_SUELTA 
+ALTER TABLE CARTA_SUELTA
     ADD CONSTRAINT CARTA_SUELTA_PK PRIMARY KEY ( id_cart_colec ) ;
 
-CREATE TABLE CLIENTE 
-    ( 
-     run_clie VARCHAR(10) NOT NULL , 
-     nom_clie VARCHAR(50) NOT NULL , 
-     tel_clie CHAR(9)     NOT NULL 
-    ) 
+CREATE TABLE CLIENTE
+(
+    run_clie VARCHAR(10) NOT NULL ,
+    nom_clie VARCHAR(50) NOT NULL ,
+    tel_clie CHAR(9)     NOT NULL
+)
 ;
 
-ALTER TABLE CLIENTE 
+ALTER TABLE CLIENTE
     ADD CONSTRAINT CLIENTE_PK PRIMARY KEY ( run_clie ) ;
 
-CREATE TABLE COLECCIONABLE 
-    ( 
-     id_cart_colec                 VARCHAR(9)  NOT NULL , 
-     nom_cart_colec                VARCHAR(50) NOT NULL , 
-     prec_cart_colec               INT         NOT NULL , 
-     anio_lanz_cart_colec          INT         NOT NULL , 
-     CLIENTE_run_clie              VARCHAR(10) , 
-     ESTADO_STOCK_id_est_sto       INT         NOT NULL , 
-     TIPO_COLECCIONABLE_id_tip_col INT         NOT NULL 
-    ) 
+CREATE TABLE COLECCIONABLE
+(
+    id_cart_colec                 VARCHAR(9)  NOT NULL ,
+    nom_cart_colec                VARCHAR(50) NOT NULL ,
+    prec_cart_colec               INT         NOT NULL ,
+    anio_lanz_cart_colec          INT         NOT NULL ,
+    CLIENTE_run_clie              VARCHAR(10) ,
+    ESTADO_STOCK_id_est_sto       INT         NOT NULL ,
+    TIPO_COLECCIONABLE_id_tip_col INT         NOT NULL
+)
 ;
 
-ALTER TABLE COLECCIONABLE 
+ALTER TABLE COLECCIONABLE
     ADD CONSTRAINT COLECCIONABLE_PK PRIMARY KEY ( id_cart_colec ) ;
 
-CREATE TABLE ESTADO_STOCK 
-    ( 
-     id_est_sto  INT         NOT NULL , 
-     nom_est_sto VARCHAR(20) NOT NULL 
-    ) 
+CREATE TABLE ESTADO_STOCK
+(
+    id_est_sto  INT         NOT NULL ,
+    nom_est_sto VARCHAR(20) NOT NULL
+)
 ;
 
-ALTER TABLE ESTADO_STOCK 
+ALTER TABLE ESTADO_STOCK
     ADD CONSTRAINT ESTADO_STOCK_PK PRIMARY KEY ( id_est_sto ) ;
 
-CREATE TABLE PRODUCTO_SELLADO 
-    ( 
-     id_cart_colec       VARCHAR(9)  NOT NULL , 
-     cant_sobr_prod_sell INT         NOT NULL , 
-     est_prod_sell       VARCHAR(11) NOT NULL 
-    ) 
+CREATE TABLE PRODUCTO_SELLADO
+(
+    id_cart_colec       VARCHAR(9)  NOT NULL ,
+    cant_sobr_prod_sell INT         NOT NULL ,
+    est_prod_sell       VARCHAR(11) NOT NULL
+)
 ;
 
-ALTER TABLE PRODUCTO_SELLADO 
+ALTER TABLE PRODUCTO_SELLADO
     ADD CONSTRAINT PRODUCTO_SELLADO_PK PRIMARY KEY ( id_cart_colec ) ;
 
-CREATE TABLE TIPO_COLECCIONABLE 
-    ( 
-     id_tip_col  INT         NOT NULL , 
-     nom_tip_col VARCHAR(20) NOT NULL 
-    ) 
+CREATE TABLE TIPO_COLECCIONABLE
+(
+    id_tip_col  INT         NOT NULL ,
+    nom_tip_col VARCHAR(20) NOT NULL
+)
 ;
 
-ALTER TABLE TIPO_COLECCIONABLE 
+ALTER TABLE TIPO_COLECCIONABLE
     ADD CONSTRAINT TIPO_COLECCIONABLE_PK PRIMARY KEY ( id_tip_col ) ;
 
-ALTER TABLE CARTA_GRADEADA 
-    ADD CONSTRAINT CARTA_GRADEADA_COLECCIONABLE_FK FOREIGN KEY 
-    ( 
-     id_cart_colec
-    ) 
-    REFERENCES COLECCIONABLE 
-    ( 
-     id_cart_colec
-    ) 
+ALTER TABLE CARTA_GRADEADA
+    ADD CONSTRAINT CARTA_GRADEADA_COLECCIONABLE_FK FOREIGN KEY
+        (
+         id_cart_colec
+            )
+        REFERENCES COLECCIONABLE
+            (
+             id_cart_colec
+                )
 ;
 
-ALTER TABLE CARTA_SUELTA 
-    ADD CONSTRAINT CARTA_SUELTA_COLECCIONABLE_FK FOREIGN KEY 
-    ( 
-     id_cart_colec
-    ) 
-    REFERENCES COLECCIONABLE 
-    ( 
-     id_cart_colec
-    ) 
+ALTER TABLE CARTA_SUELTA
+    ADD CONSTRAINT CARTA_SUELTA_COLECCIONABLE_FK FOREIGN KEY
+        (
+         id_cart_colec
+            )
+        REFERENCES COLECCIONABLE
+            (
+             id_cart_colec
+                )
 ;
 
-ALTER TABLE COLECCIONABLE 
-    ADD CONSTRAINT COLECCIONABLE_CLIENTE_FK FOREIGN KEY 
-    ( 
-     CLIENTE_run_clie
-    ) 
-    REFERENCES CLIENTE 
-    ( 
-     run_clie
-    ) 
+ALTER TABLE COLECCIONABLE
+    ADD CONSTRAINT COLECCIONABLE_CLIENTE_FK FOREIGN KEY
+        (
+         CLIENTE_run_clie
+            )
+        REFERENCES CLIENTE
+            (
+             run_clie
+                )
 ;
 
-ALTER TABLE COLECCIONABLE 
-    ADD CONSTRAINT COLECCIONABLE_ESTADO_STOCK_FK FOREIGN KEY 
-    ( 
-     ESTADO_STOCK_id_est_sto
-    ) 
-    REFERENCES ESTADO_STOCK 
-    ( 
-     id_est_sto
-    ) 
+ALTER TABLE COLECCIONABLE
+    ADD CONSTRAINT COLECCIONABLE_ESTADO_STOCK_FK FOREIGN KEY
+        (
+         ESTADO_STOCK_id_est_sto
+            )
+        REFERENCES ESTADO_STOCK
+            (
+             id_est_sto
+                )
 ;
 
-ALTER TABLE COLECCIONABLE 
-    ADD CONSTRAINT COLECCIONABLE_TIPO_COLECCIONABLE_FK FOREIGN KEY 
-    ( 
-     TIPO_COLECCIONABLE_id_tip_col
-    ) 
-    REFERENCES TIPO_COLECCIONABLE 
-    ( 
-     id_tip_col
-    ) 
+ALTER TABLE COLECCIONABLE
+    ADD CONSTRAINT COLECCIONABLE_TIPO_COLECCIONABLE_FK FOREIGN KEY
+        (
+         TIPO_COLECCIONABLE_id_tip_col
+            )
+        REFERENCES TIPO_COLECCIONABLE
+            (
+             id_tip_col
+                )
 ;
 
-ALTER TABLE PRODUCTO_SELLADO 
-    ADD CONSTRAINT PRODUCTO_SELLADO_COLECCIONABLE_FK FOREIGN KEY 
-    ( 
-     id_cart_colec
-    ) 
-    REFERENCES COLECCIONABLE 
-    ( 
-     id_cart_colec
-    ) 
+ALTER TABLE PRODUCTO_SELLADO
+    ADD CONSTRAINT PRODUCTO_SELLADO_COLECCIONABLE_FK FOREIGN KEY
+        (
+         id_cart_colec
+            )
+        REFERENCES COLECCIONABLE
+            (
+             id_cart_colec
+                )
 ;
