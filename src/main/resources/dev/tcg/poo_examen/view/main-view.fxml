@@ -1,29 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="585.0" prefWidth="660.0"
-            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="dev.tcg.poo_examen.controller.MainController">
+<AnchorPane prefHeight="585.0" prefWidth="660.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.tcg.poo_examen.controller.MainController">
 
     <children>
-        <!-- Encabezado principal -->
-        <Label fx:id="lblTitulo" layoutX="32.0" layoutY="16.0"
-               text="TGC MONSTRUOS DE BOLSILLO" />
 
-        <!-- Contenedor central -->
-        <VBox fx:id="contenedorPrincipal" layoutX="30.0" layoutY="48.0"
-              prefHeight="472.0" prefWidth="600.0" spacing="10.0">
+        <Label fx:id="lblTitulo" layoutX="32.0" layoutY="16.0" text="TGC MONSTRUOS DE BOLSILLO" />
+
+
+        <VBox fx:id="contenedorPrincipal" layoutX="30.0" layoutY="48.0" prefHeight="472.0" prefWidth="600.0" spacing="10.0">
             <padding>
                 <Insets bottom="12.0" left="18.0" right="18.0" top="14.0" />
             </padding>
             <children>
-                <!-- Busqueda general -->
+
                 <HBox fx:id="boxBusqueda" alignment="CENTER_LEFT" spacing="12.0">
                     <children>
-                        <Label text="busqueda" />
+                        <Label text="Búsqueda" />
                         <TextField fx:id="txtBusqueda" prefWidth="220.0" />
                     </children>
                 </HBox>
@@ -34,14 +36,14 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                     </columnResizePolicy>
                     <columns>
-                        <TableColumn fx:id="colSeleccion" prefWidth="42.0" text="" />
-                        <TableColumn fx:id="colId" prefWidth="45.0" text="ID" />
-                        <TableColumn fx:id="colTipo" prefWidth="82.0" text="tipo" />
-                        <TableColumn fx:id="colNombre" prefWidth="102.0" text="nombre" />
-                        <TableColumn fx:id="colDetalle" prefWidth="96.0" text="detalle" />
-                        <TableColumn fx:id="colEstado" prefWidth="82.0" text="estado" />
-                        <TableColumn fx:id="colPrecio" prefWidth="62.0" text="precio" />
-                        <TableColumn fx:id="colPrecioFinal" prefWidth="76.0" text="precio final" />
+                        <TableColumn fx:id="Id" prefWidth="45.0" text="ID" />
+                        <TableColumn fx:id="colTipo" prefWidth="82.0" text="Tipo" />
+                        <TableColumn fx:id="colNombre" prefWidth="102.0" text="Nombre" />
+                        <TableColumn fx:id="colDetalle" prefWidth="96.0" text="Detalle" />
+                        <TableColumn fx:id="colCliente" prefWidth="42.0" text="Cliente" />
+                        <TableColumn fx:id="colEstado" prefWidth="82.0" text="Estado" />
+                        <TableColumn fx:id="colPrecio" prefWidth="62.0" text="Precio" />
+                        <TableColumn fx:id="colPrecioFinal" prefWidth="76.0" text="Precio de Venta" />
                     </columns>
                 </TableView>
 
@@ -50,14 +52,13 @@
                     <children>
                         <HBox fx:id="boxBuscarCliente" alignment="CENTER_LEFT" spacing="14.0">
                             <children>
-                                <Label text="buscar cliente (RUN)" />
-                                <TextField fx:id="txtRunCliente" prefWidth="215.0" />
+                                <Label text="Buscar Cliente (RUT)" />
+                                <TextField fx:id="txtRutCliente" prefWidth="215.0" />
                             </children>
                         </HBox>
 
-                        <!-- Datos del cliente -->
-                        <HBox fx:id="boxDatosCliente" alignment="CENTER_LEFT"
-                              prefHeight="24.0" prefWidth="320.0" spacing="12.0">
+
+                        <HBox fx:id="boxDatosCliente" alignment="CENTER_LEFT" prefHeight="24.0" prefWidth="320.0" spacing="12.0">
                             <children>
                                 <Label fx:id="lblClienteEtiqueta" text="Cliente:" />
                                 <Label fx:id="lblClienteNombre" text="" />
@@ -67,24 +68,24 @@
                     </children>
                 </VBox>
 
-                <!-- Botones de accion -->
+
                 <HBox fx:id="boxAcciones" alignment="CENTER_LEFT" spacing="10.0">
                     <padding>
                         <Insets top="2.0" />
                     </padding>
                     <children>
-                        <Button fx:id="btnRegistrar" mnemonicParsing="false" text="REGISTRAR" />
-                        <Button fx:id="btnEditar" mnemonicParsing="false" text="EDITAR" />
-                        <Button fx:id="btnEliminar" mnemonicParsing="false" text="ELIMINAR" />
-                        <Button fx:id="btnVender" mnemonicParsing="false" text="VENDER" />
-                        <Button fx:id="btnGestionarClientes" mnemonicParsing="false" text="GESTIONAR CLIENTES" />
+                        <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#onRegistrar" text="REGISTRAR" />
+                        <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onEditar" text="EDITAR" />
+                        <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminar" text="ELIMINAR" />
+                        <Button fx:id="btnVender" mnemonicParsing="false" onAction="#onVender" text="VENDER" />
+                        <Button fx:id="btnGestionarClientes" mnemonicParsing="false" onAction="#onGestionarClientes" text="GESTIONAR CLIENTES" />
+                  <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" onAction="#onAvanzarEstado" text="AVANZAR ESTADO" />
                     </children>
                 </HBox>
             </children>
         </VBox>
 
-        <!-- Barra inferior de alertas -->
-        <Label fx:id="lblAlertas" layoutX="30.0" layoutY="532.0"
-               prefHeight="28.0" prefWidth="600.0" text="ALERTAS" />
+
+        <Label fx:id="lblAlertas" layoutX="30.0" layoutY="532.0" prefHeight="28.0" prefWidth="600.0" text="ALERTAS" />
     </children>
 </AnchorPane>
