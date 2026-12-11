@@ -80,7 +80,7 @@ public abstract class Coleccionable  implements Actualizable{
         setEstado(estado);
     }
 
-    //mostrar nombreen tabla Javafx
+    //mostrar nombreen tabla javafx
     public String getNombreCliente(){
         return (comprador!= null) ? comprador.getNombre(): "sin cliente";
     }

@@ -1,6 +1,37 @@
 
-CREATE DATABASE tienda_cartas;
-USE tienda_cartas;
+CREATE DATABASE inventario_tgc;
+USE inventario_tgc;
+
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP TABLE IF EXISTS carta_suelta;
+DROP TABLE IF EXISTS carta_gradeada;
+DROP TABLE IF EXISTS producto_sellado;
+DROP TABLE IF EXISTS coleccionable;
+DROP TABLE IF EXISTS comprador;
+DROP TABLE IF EXISTS ESTADO_STOCK;
+DROP TABLE IF EXISTS TIPO_COLECCIONABLE;
+DROP TABLE IF EXISTS CLIENTE;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+
+
+
+CREATE TABLE COLECCIONABLE
+(
+    id_cart_colec                 VARCHAR(9)  NOT NULL ,
+    nom_cart_colec                VARCHAR(50) NOT NULL ,
+    prec_cart_colec               INT         NOT NULL ,
+    anio_lanz_cart_colec          INT         NOT NULL ,
+    CLIENTE_run_clie              VARCHAR(10) ,
+    ESTADO_STOCK_id_est_sto       INT         NOT NULL ,
+    TIPO_COLECCIONABLE_id_tip_col INT         NOT NULL
+)
+;
+
+ALTER TABLE COLECCIONABLE
+    ADD CONSTRAINT COLECCIONABLE_PK PRIMARY KEY ( id_cart_colec ) ;
 
 CREATE TABLE CARTA_GRADEADA
 (
@@ -35,20 +66,7 @@ CREATE TABLE CLIENTE
 ALTER TABLE CLIENTE
     ADD CONSTRAINT CLIENTE_PK PRIMARY KEY ( run_clie ) ;
 
-CREATE TABLE COLECCIONABLE
-(
-    id_cart_colec                 VARCHAR(9)  NOT NULL ,
-    nom_cart_colec                VARCHAR(50) NOT NULL ,
-    prec_cart_colec               INT         NOT NULL ,
-    anio_lanz_cart_colec          INT         NOT NULL ,
-    CLIENTE_run_clie              VARCHAR(10) ,
-    ESTADO_STOCK_id_est_sto       INT         NOT NULL ,
-    TIPO_COLECCIONABLE_id_tip_col INT         NOT NULL
-)
-;
 
-ALTER TABLE COLECCIONABLE
-    ADD CONSTRAINT COLECCIONABLE_PK PRIMARY KEY ( id_cart_colec ) ;
 
 CREATE TABLE ESTADO_STOCK
 (
@@ -146,3 +164,32 @@ ALTER TABLE PRODUCTO_SELLADO
              id_cart_colec
                 )
 ;
+INSERT INTO ESTADO_STOCK (id_est_sto, nom_est_sto) VALUES
+                                                       (1, 'En bodega'),
+                                                       (2, 'En venta'),
+                                                       (3, 'Listo para retiro'),
+                                                       (4, 'Entregado');
+
+INSERT INTO TIPO_COLECCIONABLE (id_tip_col, nom_tip_col) VALUES
+                                                             (1, 'Carta suelta'),
+                                                             (2, 'Carta gradeada'),
+                                                             (3, 'Producto sellado');
+
+INSERT INTO CLIENTE (run_clie, nom_clie, tel_clie) VALUES
+    ('123456-7', 'Ines Trellado', '980081359');
+
+INSERT INTO COLECCIONABLE (id_cart_colec, nom_cart_colec, prec_cart_colec,
+                           anio_lanz_cart_colec, CLIENTE_run_clie, ESTADO_STOCK_id_est_sto,
+                           TIPO_COLECCIONABLE_id_tip_col)
+VALUES ('TCG-1-001', 'Mew',7500 , 2015, NULL, 1, 1);
+
+INSERT INTO CARTA_SUELTA (id_cart_colec, elem_cart_suel, es_holo_cart_suel)
+VALUES ('TCG-1-001', 'Planta', 0);
+
+INSERT INTO COLECCIONABLE (id_cart_colec, nom_cart_colec, prec_cart_colec,
+                           anio_lanz_cart_colec, CLIENTE_run_clie, ESTADO_STOCK_id_est_sto,
+                           TIPO_COLECCIONABLE_id_tip_col)
+VALUES ('TCG-1-002', 'Pawmi', 1000, 2020, NULL, 1, 1);
+
+INSERT INTO CARTA_SUELTA (id_cart_colec, elem_cart_suel, es_holo_cart_suel)
+VALUES ('TCG-1-002', 'Fuego', 1);

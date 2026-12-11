@@ -8,11 +8,11 @@
 <AnchorPane prefHeight="550.0" prefWidth="420.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
 
     <!-- Tarjeta amarilla con el borde azul grueso -->
-    <AnchorPane layoutX="15.0" layoutY="35.0" prefHeight="490.0" prefWidth="390.0" styleClass="panel-tarjeta">
+    <AnchorPane layoutX="15.0" layoutY="19.0" prefHeight="514.0" prefWidth="390.0" styleClass="panel-tarjeta">
       <children>
       
           <!-- Título superior fuera del cuadro azul -->
-          <Label graphicTextGap="5.0" prefHeight="39.0" prefWidth="167.0" text="Gestionar clientes" textAlignment="CENTER" translateX="110.0" translateY="15.0" AnchorPane.bottomAnchor="451.0">
+          <Label graphicTextGap="5.0" prefHeight="39.0" prefWidth="167.0" text="Gestionar clientes" textAlignment="CENTER" translateX="110.0" AnchorPane.bottomAnchor="451.0">
             <font>
                <Font size="18.0" />
             </font>
@@ -22,7 +22,7 @@
             <padding>
                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
             </padding></Label>
-         <VBox layoutX="10.0" layoutY="65.0" prefHeight="145.0" prefWidth="369.0">
+         <VBox layoutX="10.0" layoutY="49.0" prefHeight="161.0" prefWidth="369.0">
             <children>
                <HBox prefHeight="47.0" prefWidth="369.0">
                   <children>
@@ -53,7 +53,7 @@
                   </children>
                </HBox>
             </children></VBox>
-         <TableView layoutX="22.0" layoutY="211.0" prefHeight="180.0" prefWidth="350.0">
+         <TableView layoutX="22.0" layoutY="197.0" prefHeight="194.0" prefWidth="350.0">
            <columns>
              <TableColumn prefWidth="116.0" text="RUN" />
              <TableColumn prefWidth="115.0" text="Nombre" />
@@ -62,9 +62,9 @@
          </TableView>
          <HBox layoutY="394.0" prefHeight="104.0" prefWidth="390.0">
             <children>
-               <Button mnemonicParsing="false" text="Button" />
-               <Button mnemonicParsing="false" text="Button" />
-               <Button mnemonicParsing="false" text="Button" />
+               <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="79.0" text="REGISTRAR" translateX="25.0" translateY="30.0" />
+               <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="85.0" text="EDITAR" translateX="35.0" translateY="30.0" />
+               <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="85.0" text="ELIMINAR" translateX="120.0" translateY="30.0" />
             </children>
          </HBox>
       </children></AnchorPane>
