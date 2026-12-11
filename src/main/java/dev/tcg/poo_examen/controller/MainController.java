@@ -2,6 +2,7 @@ package dev.tcg.poo_examen.controller;
 
 import dev.tcg.poo_examen.dao.MySQLColeccionableDAO;
 import dev.tcg.poo_examen.dao.MySQLCompradorDAO;
+import dev.tcg.poo_examen.exception.DatoInvalidoException;
 import dev.tcg.poo_examen.exception.PersistenciaException;
 import dev.tcg.poo_examen.model.Coleccionable;
 import dev.tcg.poo_examen.model.Comprador;
@@ -216,17 +217,16 @@ public class MainController {
             modalStage.setScene(new Scene(root));
             modalStage.showAndWait();
 
-            if (formController != null) {
-                Coleccionable nuevo = formController.getColeccionableCreado();
-                if (nuevo != null) {
-                    datosProductos.add(nuevo);
-                }
+            Coleccionable nuevo = formController.getColeccionableResultado();
+            if (nuevo != null) {
+                repositorio.registrarColeccionable(nuevo);
+                cargarDatosDesdeBD();
+                lblAlertas.setText("ALERTAS: Coleccionable \"" + nuevo.getNombre() + "\" registrado con ID " + nuevo.getId() + ".");
             }
-
-            tablaProductos.refresh();
-            lblAlertas.setText("ALERTAS: Ventana de registro cerrada.");
         } catch (IOException e) {
             lblAlertas.setText("ALERTAS: No se pudo abrir el formulario de registro.");
+        } catch (DatoInvalidoException | PersistenciaException e) {
+            lblAlertas.setText("ALERTAS: " + e.getMessage());
         }
     }
 
@@ -237,7 +237,33 @@ public class MainController {
             lblAlertas.setText("ALERTAS: Selecciona un elemento en la tabla para editar.");
             return;
         }
-        lblAlertas.setText("ALERTAS: Editando \"" + nullSeguro(seleccionado.getNombre()) + "\".");
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/dev/tcg/poo_examen/view/form-view.fxml")
+            );
+            Parent root = loader.load();
+            FormController formController = loader.getController();
+            formController.cargarParaEditar(seleccionado);
+
+            Stage modalStage = new Stage();
+            modalStage.setTitle("Editar coleccionable");
+            modalStage.initModality(Modality.APPLICATION_MODAL);
+            modalStage.initOwner(btnEditar.getScene().getWindow());
+            modalStage.setScene(new Scene(root));
+            modalStage.showAndWait();
+
+            Coleccionable editado = formController.getColeccionableResultado();
+            if (editado != null) {
+                repositorio.editarColeccionable(editado);
+                cargarDatosDesdeBD();
+                lblAlertas.setText("ALERTAS: Coleccionable \"" + editado.getNombre() + "\" actualizado.");
+            }
+        } catch (IOException e) {
+            lblAlertas.setText("ALERTAS: No se pudo abrir el formulario de edición.");
+        } catch (DatoInvalidoException | PersistenciaException e) {
+            lblAlertas.setText("ALERTAS: " + e.getMessage());
+        }
     }
 
     @FXML
@@ -247,24 +273,47 @@ public class MainController {
             lblAlertas.setText("ALERTAS: Selecciona un elemento en la tabla para eliminar.");
             return;
         }
-        datosProductos.remove(seleccionado);
-        lblAlertas.setText("ALERTAS: Elemento eliminado de la tabla.");
+
+        try {
+            repositorio.eliminarColeccionable(seleccionado.getId());
+            cargarDatosDesdeBD();
+            lblAlertas.setText("ALERTAS: Elemento \"" + seleccionado.getNombre() + "\" eliminado.");
+        } catch (PersistenciaException e) {
+            lblAlertas.setText("ALERTAS: " + e.getMessage());
+        }
     }
 
     @FXML
     private void onVender(ActionEvent actionEvent) {
         Coleccionable seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
-            lblAlertas.setText("ALERTAS: Selecciona un elemento para vender.");
+            lblAlertas.setText("ALERTAS: Selecciona un artículo de la tabla para vender.");
             return;
         }
-        lblAlertas.setText("ALERTAS: Vendiendo \"" + nullSeguro(seleccionado.getNombre())
-                + "\" por $" + seleccionado.calcularPrecioFinal());
+        if (compradorSeleccionado == null) {
+            lblAlertas.setText("ALERTAS: Cliente no registrado o RUN vacío. Regístralo en Gestionar Clientes.");
+            return;
+        }
+        if (seleccionado.getComprador() != null) {
+            lblAlertas.setText("ALERTAS: Este artículo ya está asociado a " + seleccionado.getNombreCliente() + ".");
+            return;
+        }
+
+        try {
+            repositorio.venderColeccionable(seleccionado, compradorSeleccionado);
+            cargarDatosDesdeBD();
+
+            double precioCobrado = repositorio.calcularPrecioConDescuento(seleccionado);
+            lblAlertas.setText("ALERTAS: Vendido \"" + seleccionado.getNombre()
+                    + "\" a " + compradorSeleccionado.getNombre()
+                    + " por $" + Math.round(precioCobrado) + ".");
+        } catch (DatoInvalidoException | PersistenciaException e) {
+            lblAlertas.setText("ALERTAS: " + e.getMessage());
+        }
     }
 
     @FXML
     private void onGestionarClientes(ActionEvent actionEvent) {
-        lblAlertas.setText("ALERTAS: Gestionar clientes.");
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/dev/tcg/poo_examen/view/cliente-view.fxml")
@@ -283,8 +332,9 @@ public class MainController {
             modalStage.setScene(new Scene(root));
             modalStage.showAndWait();
 
+            cargarDatosDesdeBD();
             buscarClientePorRun(txtRutCliente.getText());
-            lblAlertas.setText("ALERTAS: Gestión de clientes cerrada.");
+            lblAlertas.setText("ALERTAS: Gestión de clientes actualizada.");
         } catch (IOException e) {
             lblAlertas.setText("ALERTAS: No se pudo abrir cliente-view.fxml.");
         }
@@ -297,7 +347,32 @@ public class MainController {
             lblAlertas.setText("ALERTAS: Selecciona un elemento para avanzar su estado.");
             return;
         }
-        lblAlertas.setText("ALERTAS: Avanzando estado de \"" + nullSeguro(seleccionado.getNombre()) + "\".");
+
+        int indiceActual = -1;
+        for (int i = 0; i < ESTADOS_ORDEN.size(); i++) {
+            if (ESTADOS_ORDEN.get(i).equalsIgnoreCase(nullSeguro(seleccionado.getEstado()))) {
+                indiceActual = i;
+                break;
+            }
+        }
+
+        if (indiceActual == -1) {
+            seleccionado.setEstado(ESTADOS_ORDEN.get(0));
+        } else if (indiceActual >= ESTADOS_ORDEN.size() - 1) {
+            lblAlertas.setText("ALERTAS: \"" + seleccionado.getNombre() + "\" ya se encuentra en estado Entregado.");
+            return;
+        } else {
+            seleccionado.setEstado(ESTADOS_ORDEN.get(indiceActual + 1));
+        }
+
+        try {
+            repositorio.editarColeccionable(seleccionado);
+            tablaProductos.refresh();
+            lblAlertas.setText("ALERTAS: Estado de \"" + seleccionado.getNombre()
+                    + "\" actualizado a " + seleccionado.getEstado() + ".");
+        } catch (PersistenciaException e) {
+            lblAlertas.setText("ALERTAS: " + e.getMessage());
+        }
     }
 
     private void buscarClientePorRun(String runBuscado) {
@@ -312,10 +387,18 @@ public class MainController {
                 .findFirst()
                 .orElse(null);
 
+        if (encontrado == null && repositorio != null) {
+            try {
+                encontrado = repositorio.buscarComprador(runLimpio);
+            } catch (PersistenciaException ignored) {
+            }
+        }
+
         mostrarComprador(encontrado);
     }
 
     protected void mostrarComprador(Comprador comprador) {
+        this.compradorSeleccionado = comprador;
         if (comprador == null) {
             lblClienteNombre.setText("");
             lblClienteTelefono.setText("Tel:");
@@ -327,8 +410,5 @@ public class MainController {
 
     private String nullSeguro(String valor) {
         return valor == null ? "" : valor;
-    }
-
-    public void setRepositorio(ColeccionableRepository repositorio) {
     }
 }
