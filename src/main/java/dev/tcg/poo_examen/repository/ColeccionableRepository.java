@@ -4,6 +4,7 @@ import dev.tcg.poo_examen.dao.ColeccionableDAO;
 import dev.tcg.poo_examen.dao.CompradorDAO;
 import dev.tcg.poo_examen.exception.DatoInvalidoException;
 import dev.tcg.poo_examen.exception.PersistenciaException;
+import dev.tcg.poo_examen.model.Coleccionable;
 import dev.tcg.poo_examen.model.Comprador;
 
 import java.util.List;
@@ -17,7 +18,96 @@ public class ColeccionableRepository {
                                    CompradorDAO compradorDAO) {
         this.coleccionableDAO = coleccionableDAO;
         this.compradorDAO = compradorDAO;
+
     }
+
+    //coleccionable
+    public void registrarColeccionable(Coleccionable c) {
+        validarColeccionable(c);
+        if (!coleccionableDAO.insertar(c)) {
+            throw new PersistenciaException("No se pudo registrar el coleccionable.");
+        }
+    }
+
+    public void editarColeccionable(Coleccionable c) {
+        validarColeccionable(c);
+        if (!coleccionableDAO.actualizar(c)) {
+            throw new PersistenciaException("No existe un coleccionable con ese ID.");
+        }
+    }
+
+    public void eliminarColeccionable(String id) {
+        if (!coleccionableDAO.eliminar(id)) {
+            throw new PersistenciaException("No existe un coleccionable con ese ID.");
+        }
+    }
+
+    public Coleccionable buscarColeccionable(String id) {
+        return coleccionableDAO.buscarPorId(id);
+    }
+
+    public List<Coleccionable> listarColeccionables() {
+        return coleccionableDAO.listar();
+    }
+
+    public void venderColeccionable(Coleccionable c, Comprador comprador) {
+        if (c == null) {
+            throw new DatoInvalidoException("Debe seleccionar un artículo de la tabla.");
+        }
+        if (comprador == null) {
+            throw new DatoInvalidoException("Debe cargar un cliente válido antes de vender.");
+        }
+        c.setComprador(comprador);
+        c.setEstado("Listo para retiro");
+        if (!coleccionableDAO.actualizar(c)) {
+            throw new PersistenciaException("No se pudo completar la venta del artículo.");
+        }
+    }
+
+    // R4: 10% de descuento si el comprador tiene 3 o más artículos asociados
+    public double calcularPrecioConDescuento(Coleccionable c) {
+        double precioFinal = c.calcularPrecioFinal();
+        if (c.getComprador() != null) {
+            int cantidad = coleccionableDAO.contarPorComprador(c.getComprador().getRun());
+            if (cantidad >= 3) {
+                return precioFinal * 0.90;
+            }
+        }
+        return precioFinal;
+    }
+
+    private void validarColeccionable(Coleccionable c) {
+        if (c == null) {
+            throw new DatoInvalidoException("Debe ingresar los datos del coleccionable.");
+        }
+        if (c.getNombre() == null || c.getNombre().isBlank()) {
+            throw new DatoInvalidoException("El nombre del producto es obligatorio.");
+        }
+        if (c.getNombre().length() > 50) {
+            throw new DatoInvalidoException("El nombre no puede superar los 50 caracteres.");
+        }
+        if (c.getPrecio() < 0) {
+            throw new DatoInvalidoException("El precio no puede ser negativo.");
+        }
+        if (c.getAnioLanzamiento() < 1996 || c.getAnioLanzamiento() > 2026) {
+            throw new DatoInvalidoException("El año de lanzamiento debe estar entre 1996 y 2026.");
+        }
+        if (c instanceof CartaGradeada cg) {
+            if (cg.getNota() < 1.0 || cg.getNota() > 10.0) {
+                throw new DatoInvalidoException("La nota debe estar entre 1,0 y 10,0.");
+            }
+            if (cg.getEmpresaCert() == null || cg.getEmpresaCert().isBlank()) {
+                throw new DatoInvalidoException("Debe ingresar la empresa certificadora.");
+            }
+        }
+    }
+
+
+
+
+
+
+
 
     public void registrarComprador(Comprador c) {
         validarComprador(c);
