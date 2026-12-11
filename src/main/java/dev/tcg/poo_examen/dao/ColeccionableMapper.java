@@ -23,7 +23,7 @@ public class ColeccionableMapper {
     private ColeccionableMapper() { }
 
     public static Coleccionable mapear(ResultSet rs) throws SQLException {
-        int id = rs.getInt("id_cart_colec");
+        String id = rs.getString("id_cart_colec");
         String nombre = rs.getString("nom_cart_colec");
         int precio = rs.getInt("prec_cart_colec");
         int anio = rs.getInt("anio_lanz_cart_colec");

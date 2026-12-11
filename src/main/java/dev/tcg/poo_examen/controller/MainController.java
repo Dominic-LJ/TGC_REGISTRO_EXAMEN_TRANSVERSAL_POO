@@ -3,6 +3,8 @@ package dev.tcg.poo_examen.controller;
 import dev.tcg.poo_examen.model.Coleccionable;
 import dev.tcg.poo_examen.model.Comprador;
 import java.io.IOException;
+
+import dev.tcg.poo_examen.repository.ColeccionableRepository;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -127,7 +129,7 @@ public class MainController {
 
     private void configurarColumnas() {
         Id.setCellValueFactory(cell ->
-                new SimpleIntegerProperty(cell.getValue().getId()).asObject());
+                new SimpleStringProperty(cell.getValue().getId()).length().asObject());
 
         colTipo.setCellValueFactory(cell ->
                 new SimpleStringProperty(nullSeguro(cell.getValue().getTipo())));
@@ -302,5 +304,8 @@ public class MainController {
 
     private String nullSeguro(String valor) {
         return valor == null ? "" : valor;
+    }
+
+    public void setRepositorio(ColeccionableRepository repositorio) {
     }
 }

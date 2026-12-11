@@ -10,7 +10,7 @@ public class CartaGradeada extends Coleccionable{
         super(); //es para llamar al constructor de la clase(Coleccionable) desde la clase hija (CartaGradeada). juro q no es ia, desps se me olvida q puse
     }
 
-    public CartaGradeada(int id, String nombre, double precio, int anioLanzamiento, String estado, Comprador comprador, String empresaCert, double nota){
+    public CartaGradeada(String id, String nombre, double precio, int anioLanzamiento, String estado, Comprador comprador, String empresaCert, double nota){
         super(id, nombre, precio, anioLanzamiento, estado, comprador);
         if (precio < 25000 || precio > 500000) {
             throw new DatoInvalidoException("El precio base de la carta gradeada no puede ser mayor que $500.000 o menor que $25.000");

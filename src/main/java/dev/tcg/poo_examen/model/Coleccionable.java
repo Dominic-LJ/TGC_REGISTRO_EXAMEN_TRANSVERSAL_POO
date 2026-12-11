@@ -1,7 +1,7 @@
 package dev.tcg.poo_examen.model;
 
 public abstract class Coleccionable  implements Actualizable{
-    private int id;
+    private String id;
     private String nombre;
     private double precio;
     private int anioLanzamiento;
@@ -10,7 +10,7 @@ public abstract class Coleccionable  implements Actualizable{
 
     public Coleccionable(){
     }
-    public Coleccionable(int id, String nombre, double precio, int anioLanzamiento, String estado, Comprador comprador){
+    public Coleccionable(String id, String nombre, double precio, int anioLanzamiento, String estado, Comprador comprador){
         this.id = id;
         this.nombre = nombre;
         this.precio = precio;
@@ -24,11 +24,11 @@ public abstract class Coleccionable  implements Actualizable{
     public abstract String getDetalle();
     public abstract double calcularPrecioFinal();
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 

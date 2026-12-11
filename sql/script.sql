@@ -1,6 +1,6 @@
 
-CREATE DATABASE inventario_tgc;
-USE inventario_tgc;
+CREATE DATABASE inventario_tcg;
+USE inventario_tcg;
 
 SET FOREIGN_KEY_CHECKS = 0;
 
@@ -108,6 +108,7 @@ ALTER TABLE CARTA_GRADEADA
             (
              id_cart_colec
                 )
+        ON DELETE CASCADE
 ;
 
 ALTER TABLE CARTA_SUELTA
@@ -119,6 +120,7 @@ ALTER TABLE CARTA_SUELTA
             (
              id_cart_colec
                 )
+        ON DELETE CASCADE
 ;
 
 ALTER TABLE COLECCIONABLE
@@ -163,6 +165,7 @@ ALTER TABLE PRODUCTO_SELLADO
             (
              id_cart_colec
                 )
+        ON DELETE CASCADE
 ;
 INSERT INTO ESTADO_STOCK (id_est_sto, nom_est_sto) VALUES
                                                        (1, 'En bodega'),
@@ -176,7 +179,7 @@ INSERT INTO TIPO_COLECCIONABLE (id_tip_col, nom_tip_col) VALUES
                                                              (3, 'Producto sellado');
 
 INSERT INTO CLIENTE (run_clie, nom_clie, tel_clie) VALUES
-    ('123456-7', 'Ines Trellado', '980081359');
+    ('11111111-1', 'Ines Trellado', '980081359');
 
 INSERT INTO COLECCIONABLE (id_cart_colec, nom_cart_colec, prec_cart_colec,
                            anio_lanz_cart_colec, CLIENTE_run_clie, ESTADO_STOCK_id_est_sto,

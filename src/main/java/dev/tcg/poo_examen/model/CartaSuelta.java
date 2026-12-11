@@ -9,7 +9,7 @@ public class CartaSuelta extends Coleccionable{
     public CartaSuelta(){
     }
 
-    public CartaSuelta(int id, String nombre, double precio, int anioLanzamiento, String estado, Comprador comprador, String elemento, boolean esHolo){
+    public CartaSuelta(String id, String nombre, double precio, int anioLanzamiento, String estado, Comprador comprador, String elemento, boolean esHolo){
         super(id, nombre, precio, anioLanzamiento, estado, comprador);
         if (precio < 100 || precio > 150000){
             throw new DatoInvalidoException("El precio base de una carta suelta debe estaar entre $100 y $150.000.");
