@@ -1,5 +1,8 @@
 package dev.tcg.poo_examen.controller;
 
+import dev.tcg.poo_examen.dao.MySQLColeccionableDAO;
+import dev.tcg.poo_examen.dao.MySQLCompradorDAO;
+import dev.tcg.poo_examen.exception.PersistenciaException;
 import dev.tcg.poo_examen.model.Coleccionable;
 import dev.tcg.poo_examen.model.Comprador;
 import java.io.IOException;
@@ -117,14 +120,33 @@ public class MainController {
     private final ObservableList<Comprador> clientes = FXCollections.observableArrayList();
     private FilteredList<Coleccionable> productosFiltrados;
 
+    private ColeccionableRepository repositorio;
+    private Comprador compradorSeleccionado;
+
     @FXML
     public void initialize() {
+        if(this.repositorio == null) {
+            this.repositorio = new ColeccionableRepository(
+                    new MySQLColeccionableDAO(),
+                    new MySQLCompradorDAO()
+            );
+        }
+
         productosFiltrados = new FilteredList<>(datosProductos, item -> true);
         tablaProductos.setItems(productosFiltrados);
 
         configurarColumnas();
         configurarFiltro();
         configurarBusquedaCliente();
+    }
+    private void cargarDatosDesdeBD() {
+        try {
+            datosProductos.setAll(repositorio.listarColeccionables());
+            clientes.setAll(repositorio.listarCompradores());
+            tablaProductos.refresh();
+        }catch(PersistenciaException e) {
+            lblAlertas.setText("ALERTAS: " + e.getMessage());
+        }
     }
 
     private void configurarColumnas() {
@@ -151,6 +173,8 @@ public class MainController {
 
         colPrecioFinal.setCellValueFactory(cell ->
                 new SimpleDoubleProperty(cell.getValue().calcularPrecioFinal()).asObject());
+        colPrecioFinal.setCellValueFactory(cell -> new SimpleDoubleProperty(
+                repositorio.calcularPrecioConDescuento(cell.getValue())).asObject());
     }
 
     private void configurarFiltro() {
@@ -165,7 +189,6 @@ public class MainController {
                         || nullSeguro(item.getDetalle()).toLowerCase().contains(filtro)
                         || nullSeguro(item.getNombreCliente()).toLowerCase().contains(filtro)
                         || nullSeguro(item.getEstado()).toLowerCase().contains(filtro)
-                        || String.valueOf(item.getId()).contains(filtro);
             });
         });
     }
