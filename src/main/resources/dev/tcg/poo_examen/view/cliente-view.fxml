@@ -5,68 +5,58 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="550.0" prefWidth="420.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="550.0" prefWidth="420.0"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="dev.tcg.poo_examen.controller.ClienteController">
 
-    <!-- Tarjeta amarilla con el borde azul grueso -->
     <AnchorPane layoutX="15.0" layoutY="35.0" prefHeight="490.0" prefWidth="390.0" styleClass="panel-tarjeta">
-      <children>
-      
-          <!-- Título superior fuera del cuadro azul -->
-          <Label graphicTextGap="5.0" prefHeight="39.0" prefWidth="167.0" text="Gestionar clientes" textAlignment="CENTER" translateX="110.0" translateY="15.0" AnchorPane.bottomAnchor="451.0">
-            <font>
-               <Font size="18.0" />
-            </font>
-            <opaqueInsets>
-               <Insets />
-            </opaqueInsets>
-            <padding>
-               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-            </padding></Label>
-         <VBox layoutX="10.0" layoutY="65.0" prefHeight="145.0" prefWidth="369.0">
-            <children>
-               <HBox prefHeight="47.0" prefWidth="369.0">
-                  <children>
-                     <Label prefHeight="39.0" prefWidth="72.0" text="Nombre" textAlignment="CENTER" translateX="15.0" translateY="2.0">
-                        <font>
-                           <Font size="14.0" />
-                        </font></Label>
-                     <TextField prefHeight="25.0" prefWidth="266.0" translateX="10.0" translateY="9.0" />
-                  </children>
-               </HBox>
-               <HBox prefHeight="47.0" prefWidth="369.0">
-                  <children>
-                     <Label prefHeight="36.0" prefWidth="76.0" text="RUN" translateX="15.0" translateY="1.0">
-                        <font>
-                           <Font size="14.0" />
-                        </font>
-                     </Label>
-                     <TextField prefHeight="25.0" prefWidth="266.0" translateX="6.0" translateY="5.0" />
-                  </children></HBox>
-               <HBox prefHeight="45.0" prefWidth="369.0">
-                  <children>
-                     <Label prefHeight="33.0" prefWidth="69.0" text="Telefono" translateX="14.0">
-                        <font>
-                           <Font size="14.0" />
-                        </font>
-                     </Label>
-                     <TextField prefHeight="25.0" prefWidth="266.0" translateX="14.0" />
-                  </children>
-               </HBox>
-            </children></VBox>
-         <TableView layoutX="22.0" layoutY="211.0" prefHeight="180.0" prefWidth="350.0">
-           <columns>
-             <TableColumn prefWidth="116.0" text="RUN" />
-             <TableColumn prefWidth="115.0" text="Nombre" />
-               <TableColumn prefWidth="116.0" text="Telefono" />
-           </columns>
-         </TableView>
-         <HBox layoutY="394.0" prefHeight="104.0" prefWidth="390.0">
-            <children>
-               <Button mnemonicParsing="false" text="Button" />
-               <Button mnemonicParsing="false" text="Button" />
-               <Button mnemonicParsing="false" text="Button" />
-            </children>
-         </HBox>
-      </children></AnchorPane>
+        <children>
+            <Label prefHeight="39.0" prefWidth="180.0" text="Gestionar clientes"
+                   layoutX="105.0" layoutY="15.0">
+                <font>
+                    <Font size="18.0" />
+                </font>
+            </Label>
 
+            <VBox layoutX="10.0" layoutY="65.0" prefHeight="145.0" prefWidth="369.0" spacing="8.0">
+                <children>
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <children>
+                            <Label prefWidth="75.0" text="Nombre" />
+                            <TextField fx:id="txtNombreCliente" prefWidth="260.0" />
+                        </children>
+                    </HBox>
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <children>
+                            <Label prefWidth="75.0" text="RUN" />
+                            <TextField fx:id="txtRunCliente" prefWidth="260.0" />
+                        </children>
+                    </HBox>
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <children>
+                            <Label prefWidth="75.0" text="Telefono" />
+                            <TextField fx:id="txtTelefonoCliente" prefWidth="260.0" />
+                        </children>
+                    </HBox>
+                </children>
+            </VBox>
+
+            <TableView fx:id="tablaClientes" layoutX="20.0" layoutY="220.0" prefHeight="170.0" prefWidth="350.0">
+                <columns>
+                    <TableColumn fx:id="colRun" prefWidth="116.0" text="RUN" />
+                    <TableColumn fx:id="colNombreCliente" prefWidth="115.0" text="Nombre" />
+                    <TableColumn fx:id="colTelefono" prefWidth="116.0" text="Telefono" />
+                </columns>
+            </TableView>
+
+            <HBox alignment="CENTER" layoutX="10.0" layoutY="405.0" prefHeight="60.0" prefWidth="370.0" spacing="12.0">
+                <children>
+                    <Button fx:id="btnGuardarCliente" onAction="#onGuardarCliente" text="Guardar" />
+                    <Button fx:id="btnLimpiarCliente" onAction="#onLimpiarCliente" text="Limpiar" />
+                    <Button fx:id="btnEliminarCliente" onAction="#onEliminarCliente" text="Eliminar" />
+                </children>
+            </HBox>
+        </children>
+    </AnchorPane>
 </AnchorPane>
