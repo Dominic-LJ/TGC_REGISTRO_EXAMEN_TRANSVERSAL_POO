@@ -24,8 +24,8 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-public class
-MainController {
+public class MainController {
+
     @FXML
     private Label lblTitulo;
 
@@ -107,11 +107,12 @@ MainController {
     @FXML
     private Button btnAvanzarEstado;
 
-    //alerta
+    // alerta
     @FXML
     private Label lblAlertas;
 
     private final ObservableList<Coleccionable> datosProductos = FXCollections.observableArrayList();
+    private final ObservableList<Comprador> clientes = FXCollections.observableArrayList();
     private FilteredList<Coleccionable> productosFiltrados;
 
     @FXML
@@ -121,6 +122,7 @@ MainController {
 
         configurarColumnas();
         configurarFiltro();
+        configurarBusquedaCliente();
     }
 
     private void configurarColumnas() {
@@ -149,7 +151,6 @@ MainController {
                 new SimpleDoubleProperty(cell.getValue().calcularPrecioFinal()).asObject());
     }
 
-
     private void configurarFiltro() {
         txtBusqueda.textProperty().addListener((obs, oldVal, newVal) -> {
             String filtro = (newVal == null) ? "" : newVal.trim().toLowerCase();
@@ -167,6 +168,12 @@ MainController {
         });
     }
 
+    private void configurarBusquedaCliente() {
+        if (txtRutCliente != null) {
+            txtRutCliente.textProperty().addListener((obs, oldVal, newVal) -> buscarClientePorRun(newVal));
+        }
+    }
+
     @FXML
     private void onRegistrar(ActionEvent actionEvent) {
         try {
@@ -175,12 +182,21 @@ MainController {
             );
             Parent root = loader.load();
 
+            FormController formController = loader.getController();
+
             Stage modalStage = new Stage();
             modalStage.setTitle("Registrar coleccionable");
             modalStage.initModality(Modality.APPLICATION_MODAL);
             modalStage.initOwner(btnRegistrar.getScene().getWindow());
             modalStage.setScene(new Scene(root));
             modalStage.showAndWait();
+
+            if (formController != null) {
+                Coleccionable nuevo = formController.getColeccionableCreado();
+                if (nuevo != null) {
+                    datosProductos.add(nuevo);
+                }
+            }
 
             tablaProductos.refresh();
             lblAlertas.setText("ALERTAS: Ventana de registro cerrada.");
@@ -224,6 +240,29 @@ MainController {
     @FXML
     private void onGestionarClientes(ActionEvent actionEvent) {
         lblAlertas.setText("ALERTAS: Gestionar clientes.");
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/dev/tcg/poo_examen/view/cliente-view.fxml")
+            );
+            Parent root = loader.load();
+
+            ClienteController clienteController = loader.getController();
+            if (clienteController != null) {
+                clienteController.setClientes(clientes);
+            }
+
+            Stage modalStage = new Stage();
+            modalStage.setTitle("Gestionar clientes");
+            modalStage.initModality(Modality.APPLICATION_MODAL);
+            modalStage.initOwner(btnGestionarClientes.getScene().getWindow());
+            modalStage.setScene(new Scene(root));
+            modalStage.showAndWait();
+
+            buscarClientePorRun(txtRutCliente.getText());
+            lblAlertas.setText("ALERTAS: Gestión de clientes cerrada.");
+        } catch (IOException e) {
+            lblAlertas.setText("ALERTAS: No se pudo abrir cliente-view.fxml.");
+        }
     }
 
     @FXML
@@ -236,6 +275,21 @@ MainController {
         lblAlertas.setText("ALERTAS: Avanzando estado de \"" + nullSeguro(seleccionado.getNombre()) + "\".");
     }
 
+    private void buscarClientePorRun(String runBuscado) {
+        String runLimpio = (runBuscado == null) ? "" : runBuscado.trim();
+        if (runLimpio.isEmpty()) {
+            mostrarComprador(null);
+            return;
+        }
+
+        Comprador encontrado = clientes.stream()
+                .filter(c -> c.getRun() != null && c.getRun().trim().equalsIgnoreCase(runLimpio))
+                .findFirst()
+                .orElse(null);
+
+        mostrarComprador(encontrado);
+    }
+
     protected void mostrarComprador(Comprador comprador) {
         if (comprador == null) {
             lblClienteNombre.setText("");
@@ -243,6 +297,7 @@ MainController {
             return;
         }
         lblClienteNombre.setText(nullSeguro(comprador.getNombre()));
+        lblClienteTelefono.setText("Tel: " + nullSeguro(comprador.getTelefono()));
     }
 
     private String nullSeguro(String valor) {
