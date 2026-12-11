@@ -1,8 +1,13 @@
 package dev.tcg.poo_examen.controller;
 
+import dev.tcg.poo_examen.dao.MySQLColeccionableDAO;
+import dev.tcg.poo_examen.dao.MySQLCompradorDAO;
+import dev.tcg.poo_examen.exception.PersistenciaException;
 import dev.tcg.poo_examen.model.Coleccionable;
 import dev.tcg.poo_examen.model.Comprador;
 import java.io.IOException;
+
+import dev.tcg.poo_examen.repository.ColeccionableRepository;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -24,8 +29,8 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-public class
-MainController {
+public class MainController {
+
     @FXML
     private Label lblTitulo;
 
@@ -107,25 +112,46 @@ MainController {
     @FXML
     private Button btnAvanzarEstado;
 
-    //alerta
+    // alerta
     @FXML
     private Label lblAlertas;
 
     private final ObservableList<Coleccionable> datosProductos = FXCollections.observableArrayList();
+    private final ObservableList<Comprador> clientes = FXCollections.observableArrayList();
     private FilteredList<Coleccionable> productosFiltrados;
+
+    private ColeccionableRepository repositorio;
+    private Comprador compradorSeleccionado;
 
     @FXML
     public void initialize() {
+        if(this.repositorio == null) {
+            this.repositorio = new ColeccionableRepository(
+                    new MySQLColeccionableDAO(),
+                    new MySQLCompradorDAO()
+            );
+        }
+
         productosFiltrados = new FilteredList<>(datosProductos, item -> true);
         tablaProductos.setItems(productosFiltrados);
 
         configurarColumnas();
         configurarFiltro();
+        configurarBusquedaCliente();
+    }
+    private void cargarDatosDesdeBD() {
+        try {
+            datosProductos.setAll(repositorio.listarColeccionables());
+            clientes.setAll(repositorio.listarCompradores());
+            tablaProductos.refresh();
+        }catch(PersistenciaException e) {
+            lblAlertas.setText("ALERTAS: " + e.getMessage());
+        }
     }
 
     private void configurarColumnas() {
         Id.setCellValueFactory(cell ->
-                new SimpleIntegerProperty(cell.getValue().getId()).asObject());
+                new SimpleStringProperty(cell.getValue().getId()).length().asObject());
 
         colTipo.setCellValueFactory(cell ->
                 new SimpleStringProperty(nullSeguro(cell.getValue().getTipo())));
@@ -147,8 +173,9 @@ MainController {
 
         colPrecioFinal.setCellValueFactory(cell ->
                 new SimpleDoubleProperty(cell.getValue().calcularPrecioFinal()).asObject());
+        colPrecioFinal.setCellValueFactory(cell -> new SimpleDoubleProperty(
+                repositorio.calcularPrecioConDescuento(cell.getValue())).asObject());
     }
-
 
     private void configurarFiltro() {
         txtBusqueda.textProperty().addListener((obs, oldVal, newVal) -> {
@@ -162,9 +189,14 @@ MainController {
                         || nullSeguro(item.getDetalle()).toLowerCase().contains(filtro)
                         || nullSeguro(item.getNombreCliente()).toLowerCase().contains(filtro)
                         || nullSeguro(item.getEstado()).toLowerCase().contains(filtro)
-                        || String.valueOf(item.getId()).contains(filtro);
             });
         });
+    }
+
+    private void configurarBusquedaCliente() {
+        if (txtRutCliente != null) {
+            txtRutCliente.textProperty().addListener((obs, oldVal, newVal) -> buscarClientePorRun(newVal));
+        }
     }
 
     @FXML
@@ -175,12 +207,21 @@ MainController {
             );
             Parent root = loader.load();
 
+            FormController formController = loader.getController();
+
             Stage modalStage = new Stage();
             modalStage.setTitle("Registrar coleccionable");
             modalStage.initModality(Modality.APPLICATION_MODAL);
             modalStage.initOwner(btnRegistrar.getScene().getWindow());
             modalStage.setScene(new Scene(root));
             modalStage.showAndWait();
+
+            if (formController != null) {
+                Coleccionable nuevo = formController.getColeccionableCreado();
+                if (nuevo != null) {
+                    datosProductos.add(nuevo);
+                }
+            }
 
             tablaProductos.refresh();
             lblAlertas.setText("ALERTAS: Ventana de registro cerrada.");
@@ -224,6 +265,29 @@ MainController {
     @FXML
     private void onGestionarClientes(ActionEvent actionEvent) {
         lblAlertas.setText("ALERTAS: Gestionar clientes.");
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/dev/tcg/poo_examen/view/cliente-view.fxml")
+            );
+            Parent root = loader.load();
+
+            ClienteController clienteController = loader.getController();
+            if (clienteController != null) {
+                clienteController.setClientes(clientes);
+            }
+
+            Stage modalStage = new Stage();
+            modalStage.setTitle("Gestionar clientes");
+            modalStage.initModality(Modality.APPLICATION_MODAL);
+            modalStage.initOwner(btnGestionarClientes.getScene().getWindow());
+            modalStage.setScene(new Scene(root));
+            modalStage.showAndWait();
+
+            buscarClientePorRun(txtRutCliente.getText());
+            lblAlertas.setText("ALERTAS: Gestión de clientes cerrada.");
+        } catch (IOException e) {
+            lblAlertas.setText("ALERTAS: No se pudo abrir cliente-view.fxml.");
+        }
     }
 
     @FXML
@@ -236,6 +300,21 @@ MainController {
         lblAlertas.setText("ALERTAS: Avanzando estado de \"" + nullSeguro(seleccionado.getNombre()) + "\".");
     }
 
+    private void buscarClientePorRun(String runBuscado) {
+        String runLimpio = (runBuscado == null) ? "" : runBuscado.trim();
+        if (runLimpio.isEmpty()) {
+            mostrarComprador(null);
+            return;
+        }
+
+        Comprador encontrado = clientes.stream()
+                .filter(c -> c.getRun() != null && c.getRun().trim().equalsIgnoreCase(runLimpio))
+                .findFirst()
+                .orElse(null);
+
+        mostrarComprador(encontrado);
+    }
+
     protected void mostrarComprador(Comprador comprador) {
         if (comprador == null) {
             lblClienteNombre.setText("");
@@ -243,9 +322,13 @@ MainController {
             return;
         }
         lblClienteNombre.setText(nullSeguro(comprador.getNombre()));
+        lblClienteTelefono.setText("Tel: " + nullSeguro(comprador.getTelefono()));
     }
 
     private String nullSeguro(String valor) {
         return valor == null ? "" : valor;
+    }
+
+    public void setRepositorio(ColeccionableRepository repositorio) {
     }
 }

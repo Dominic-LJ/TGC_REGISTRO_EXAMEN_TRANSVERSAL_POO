@@ -62,5 +62,4 @@ public class CartaGradeada extends Coleccionable{
         return getPrecio()+extra;
     }
 
-
 }

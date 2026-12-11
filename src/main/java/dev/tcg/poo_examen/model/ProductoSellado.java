@@ -10,7 +10,7 @@ public class ProductoSellado extends Coleccionable {
         super();
     }
 
-    public  ProductoSellado(int id, String nombre, double precio, int anioLanzamiento, String estado, Comprador comprador, String conservacionProd, int cantSobres){
+    public  ProductoSellado(String id, String nombre, double precio, int anioLanzamiento, String estado, Comprador comprador, String conservacionProd, int cantSobres){
         super(id, nombre, precio, anioLanzamiento, estado, comprador);
         if(cantSobres<= 0 || cantSobres >36){
             throw new DatoInvalidoException("La cantidad de sobres debe ser entre 1 y 36");
