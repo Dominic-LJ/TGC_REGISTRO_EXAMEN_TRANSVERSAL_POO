@@ -126,12 +126,11 @@ public class MainController {
 
     @FXML
     public void initialize() {
-        if(this.repositorio == null) {
-            this.repositorio = new ColeccionableRepository(
-                    new MySQLColeccionableDAO(),
-                    new MySQLCompradorDAO()
-            );
-        }
+        this.repositorio = new ColeccionableRepository(
+                new MySQLColeccionableDAO(),
+                new MySQLCompradorDAO()
+        );
+
 
         productosFiltrados = new FilteredList<>(datosProductos, item -> true);
         tablaProductos.setItems(productosFiltrados);
@@ -140,6 +139,7 @@ public class MainController {
         configurarFiltro();
         configurarBusquedaCliente();
     }
+
     private void cargarDatosDesdeBD() {
         try {
             datosProductos.setAll(repositorio.listarColeccionables());
