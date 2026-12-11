@@ -182,11 +182,17 @@ MainController {
             modalStage.setScene(new Scene(root));
             modalStage.showAndWait();
 
+            Coleccionable nuevo = FormController.getColeccionableCreado();
+            if (nuevo != null) {
+                datosProductos.add(nuevo);
+            }
+
             tablaProductos.refresh();
             lblAlertas.setText("ALERTAS: Ventana de registro cerrada.");
         } catch (IOException e) {
             lblAlertas.setText("ALERTAS: No se pudo abrir el formulario de registro.");
         }
+
     }
 
     @FXML

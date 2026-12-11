@@ -1,6 +1,10 @@
 package dev.tcg.poo_examen.controller;
 
+import dev.tcg.poo_examen.exception.DatoInvalidoException;
+import dev.tcg.poo_examen.model.CartaGradeada;
+import dev.tcg.poo_examen.model.CartaSuelta;
 import dev.tcg.poo_examen.model.Coleccionable;
+import dev.tcg.poo_examen.model.ProductoSellado;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -13,6 +17,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class FormController {
+
     @FXML
     private Label lblTituloForm;
 
@@ -53,6 +58,9 @@ public class FormController {
     private ComboBox<String> cmbEstadoProducto;
 
     @FXML
+    private TextField txtCantSobres;
+
+    @FXML
     private VBox boxCartaGradeada;
 
     @FXML
@@ -72,11 +80,12 @@ public class FormController {
         cmbTipo.getSelectionModel().selectFirst();
 
         cmbElemento.getItems().setAll("Fuego", "Agua", "Eléctrico", "Planta", "Psíquico", "Lucha", "Incoloro");
-        cmbEstadoProducto.getItems().setAll("Sellado", "Abierto", "Nuevo");
+        cmbEstadoProducto.getItems().setAll("PRISTINO", "Sellado", "Abierto");
 
         actualizarSeccionesPorTipo();
         cmbTipo.valueProperty().addListener((obs, oldVal, newVal) -> actualizarSeccionesPorTipo());
     }
+
     private void actualizarSeccionesPorTipo() {
         String tipo = cmbTipo.getValue();
         boolean esSuelta = "Carta Suelta".equals(tipo);
@@ -91,6 +100,7 @@ public class FormController {
             lblSubtituloTipo.setText("Datos de " + tipo);
         }
     }
+
     @FXML
     private void onRegistrar(ActionEvent event) {
         String nombre = txtNombre.getText() == null ? "" : txtNombre.getText().trim();
@@ -108,21 +118,40 @@ public class FormController {
         }
 
         String tipo = cmbTipo.getValue();
+        String estadoInicial = "Disponible";
 
-        if ("Carta Suelta".equals(tipo)) {
-            String elemento = cmbElemento.getValue();
-            boolean holografica = checkboxEsHolografica.isSelected();
-            //falta lo de la carta suelta
-        } else if ("Producto Sellado".equals(tipo)) {
-            String estadoProducto = cmbEstadoProducto.getValue();
-            //falta instanciar producto sellado
-        } else if ("Carta Gradeada".equals(tipo)) {
-            String nota = txtNota.getText() == null ? "" : txtNota.getText().trim();
-            String empresa = txtEmpresa.getText() == null ? "" : txtEmpresa.getText().trim();
-            //falta instanciar carta gradeada
+        try {
+            if ("Carta Suelta".equals(tipo)) {
+                String elemento = cmbElemento.getValue();
+                boolean esHolo = checkboxEsHolografica.isSelected();
+
+                this.coleccionableCreado = new CartaSuelta(
+                        0, nombre, precio, anioLanzamiento, estadoInicial, null, elemento, esHolo
+                );
+            } else if ("Producto Sellado".equals(tipo)) {
+                String conservacionProd = cmbEstadoProducto.getValue();
+                int cantSobres = Integer.parseInt(txtCantSobres.getText().trim());
+
+                this.coleccionableCreado = new ProductoSellado(
+                        0, nombre, precio, anioLanzamiento, estadoInicial, null, conservacionProd, cantSobres
+                );
+            } else if ("Carta Gradeada".equals(tipo)) {
+                String empresaCert = txtEmpresa.getText() == null ? "" : txtEmpresa.getText().trim();
+                double nota = Double.parseDouble(txtNota.getText().trim());
+
+                this.coleccionableCreado = new CartaGradeada(
+                        0, nombre, precio, anioLanzamiento, estadoInicial, null, empresaCert, nota
+                );
+            }
+
+            if (this.coleccionableCreado != null) {
+                cerrarVentana();
+            }
+        } catch (DatoInvalidoException e) {
+            System.out.println(e.getMessage());
+        } catch (NumberFormatException e) {
+            System.out.println("Revisa que los campos numéricos (cantidad de sobres o nota) sean válidos.");
         }
-
-        cerrarVentana();
     }
 
     public Coleccionable getColeccionableCreado() {
@@ -133,5 +162,4 @@ public class FormController {
         Stage stage = (Stage) btnRegistrar.getScene().getWindow();
         stage.close();
     }
-
 }
