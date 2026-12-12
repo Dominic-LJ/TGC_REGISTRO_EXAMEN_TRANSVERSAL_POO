@@ -14,7 +14,7 @@ import java.io.IOException;
 public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        // Unico lugar que conoce las clases MySQL: aqui se arma el repositorio
+
         ColeccionableRepository repositorio = new ColeccionableRepository(
                 new MySQLColeccionableDAO(),
                 new MySQLCompradorDAO());
@@ -22,7 +22,7 @@ public class App extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("view/main-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 660, 585);
 
-        // El controlador de la vista principal recibe el repositorio
+
         MainController controlador = fxmlLoader.getController();
         controlador.setRepositorio(repositorio);
 

@@ -4,6 +4,7 @@ import dev.tcg.poo_examen.dao.ColeccionableDAO;
 import dev.tcg.poo_examen.dao.CompradorDAO;
 import dev.tcg.poo_examen.exception.DatoInvalidoException;
 import dev.tcg.poo_examen.exception.PersistenciaException;
+import dev.tcg.poo_examen.model.CartaGradeada;
 import dev.tcg.poo_examen.model.Coleccionable;
 import dev.tcg.poo_examen.model.Comprador;
 
@@ -64,7 +65,7 @@ public class ColeccionableRepository {
         }
     }
 
-    // R4: 10% de descuento si el comprador tiene 3 o más artículos asociados
+    // R4: 10% de descuento si el comprador tiene 3 o más artículos
     public double calcularPrecioConDescuento(Coleccionable c) {
         double precioFinal = c.calcularPrecioFinal();
         if (c.getComprador() != null) {
@@ -92,7 +93,8 @@ public class ColeccionableRepository {
         if (c.getAnioLanzamiento() < 1996 || c.getAnioLanzamiento() > 2026) {
             throw new DatoInvalidoException("El año de lanzamiento debe estar entre 1996 y 2026.");
         }
-        if (c instanceof CartaGradeada cg) {
+        if (c instanceof CartaGradeada) {
+            CartaGradeada cg = (CartaGradeada) c;
             if (cg.getNota() < 1.0 || cg.getNota() > 10.0) {
                 throw new DatoInvalidoException("La nota debe estar entre 1,0 y 10,0.");
             }
