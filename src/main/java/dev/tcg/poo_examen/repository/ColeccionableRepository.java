@@ -4,6 +4,7 @@ import dev.tcg.poo_examen.dao.ColeccionableDAO;
 import dev.tcg.poo_examen.dao.CompradorDAO;
 import dev.tcg.poo_examen.exception.DatoInvalidoException;
 import dev.tcg.poo_examen.exception.PersistenciaException;
+import dev.tcg.poo_examen.model.CartaGradeada;
 import dev.tcg.poo_examen.model.Coleccionable;
 import dev.tcg.poo_examen.model.Comprador;
 

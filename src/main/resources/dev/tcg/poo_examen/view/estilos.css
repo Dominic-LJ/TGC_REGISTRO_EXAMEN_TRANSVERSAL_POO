@@ -1,4 +1,121 @@
+/* Fondo exterior azul marino*/
+.root {
+    -fx-background-color: #1B365D;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 12px;
+}
+
+/* interior color dorado/mostaza */
+.panel-tarjeta,
+#contenedorPrincipal,
+#contenedorFormulario {
+    -fx-background-color: #DDA826;
+    -fx-background-radius: 10px;
+    -fx-border-color: #F5D061;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+}
+
+/* Títulos principales */
+#lblTitulo,
+#lblTituloForm,
+.titulo-tarjeta {
+    -fx-text-fill: #FFD24C;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, #0D1B30, 3, 0.8, 1, 1);
+}
+
+/* Subtítulos y etiquetas */
+.label {
+    -fx-text-fill: #1A1A1A;
+    -fx-font-weight: bold;
+}
+
+.subtitulo-seccion {
+    -fx-text-fill: #1B365D;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* El combobox y etiquetas */
+.text-field,
+.combo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #1B365D;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-text-fill: #1A1A1A;
+}
+
+.text-field:focused,
+.combo-box:focused {
+    -fx-border-color: #A82828;
+}
+
+/* Botones  */
 .button {
-    -fx-background-color: #b53333;
-    -fx-text-fill: white;
+    -fx-background-color: #A82828;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 10.5px;
+    -fx-padding: 6px 9px;
+    -fx-background-radius: 7px;
+    -fx-border-color: #6E1414;
+    -fx-border-width: 1px;
+    -fx-border-radius: 7px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #C43232;
+}
+
+.button:pressed {
+    -fx-background-color: #7D1919;
+}
+
+/* Tabla de datos */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #1B365D;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 5px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #1B365D;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: #2C4D7D;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #F7DC88;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #1B365D;
+}
+
+/* Barra de alertas */
+#lblAlertas {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #A82828;
+    -fx-font-weight: bold;
+    -fx-padding: 4px 10px;
+    -fx-background-radius: 6px;
+    -fx-border-color: #A82828;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 6px;
 }

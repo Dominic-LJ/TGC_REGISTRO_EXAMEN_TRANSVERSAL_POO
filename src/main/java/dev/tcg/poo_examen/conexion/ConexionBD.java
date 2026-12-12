@@ -6,9 +6,9 @@ import java.sql.SQLException;
 
 public class ConexionBD {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/inventario_tcg";
+    private static final String URL = "jdbc:mysql://localhost:3306/script";
     private static final String USUARIO = "root";
-    private static final String CLAVE = "Doremi";
+    private static final String CLAVE = "cholo4life1903";
 
     private ConexionBD() {
     }

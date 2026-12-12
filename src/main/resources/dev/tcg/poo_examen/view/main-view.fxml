@@ -10,11 +10,11 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="585.0" prefWidth="660.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.tcg.poo_examen.controller.MainController">
+<AnchorPane prefHeight="585.0" prefWidth="660.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.tcg.poo_examen.controller.MainController">
 
     <children>
 
-        <Label fx:id="lblTitulo" layoutX="32.0" layoutY="16.0" text="TGC MONSTRUOS DE BOLSILLO" />
+        <Label fx:id="lblTitulo" layoutX="32.0" layoutY="16.0" text="TCG MONSTRUOS DE BOLSILLO" />
 
 
         <VBox fx:id="contenedorPrincipal" layoutX="30.0" layoutY="48.0" prefHeight="472.0" prefWidth="600.0" spacing="10.0">
