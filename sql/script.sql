@@ -1,4 +1,4 @@
-
+DROP DATABASE IF EXISTS inventario_tcg;
 CREATE DATABASE inventario_tcg;
 USE inventario_tcg;
 
